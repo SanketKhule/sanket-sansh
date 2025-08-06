@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album - Memories & Moments</title>
+    <style>
+        :root {
+            --primary: #5a8dee;
+            --secondary: #f7b267;
+            --bg: #f6f8fa;
+            --card-bg: #fff;
+            --shadow: 0 4px 24px rgba(90, 141, 238, 0.08);
+            --radius: 18px;
+            --transition: 0.4s cubic-bezier(.4, 2, .6, 1);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, var(--bg) 60%, #e3eafc 100%);
+            min-height: 100vh;
+            color: #222;
+        }
+
+        nav.navbar {
+            width: 100vw;
+            /* margin: 32px auto   ; */
+            padding: 12px 0;
+            border: 1px solid var(--primary);
+            /* margin-top: auto; */
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            /* top: 0; */
+            z-index: 100;
+            animation: fadeDown 1s;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-btn {
+            display: none;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 12px;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            transition: all var(--transition);
+        }
+
+        .nav-list li {
+            margin: 0;
+        }
+
+        .nav-list a {
+            color: #222;
+            text-decoration: none;
+            font-size: 1.15rem;
+            padding: 14px 28px;
+            border-radius: 12px;
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+            position: relative;
+        }
+
+        .nav-list a:hover,
+        .nav-list a:focus {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.08) translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-list {
+                position: fixed;
+                top: 15px;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                gap: 0;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.4s, opacity 0.4s;
+            }
+
+            .nav-list.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+
+        .hero-section {
+            width: 100vw;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(120deg, #e3eafc 70%, #f7b267 100%);
+            position: relative;
+            animation: fadeUp 1.2s;
+        }
+
+        .hero-content {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 56px 40px;
+            text-align: center;
+            max-width: 600px;
+            margin: 40px;
+            animation: fadeUp 1.2s 0.2s forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-content h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            animation: softPulse 2s infinite alternate;
+        }
+
+        @keyframes softPulse {
+            from {
+                opacity: 0.85;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero-content p {
+            color: #444;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+            animation: fadeUp 1.5s 0.5s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 64px 0 24px 0;
+            text-align: center;
+            letter-spacing: 1px;
+            animation: fadeUp 1s;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, var(--primary) 0%, #e3eafc 100%);
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-event {
+            position: relative;
+            width: 50%;
+            padding: 32px 40px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+            will-change: opacity, transform;
+        }
+
+        .timeline-event.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1.03);
+            box-shadow: 0 4px 32px rgba(90, 141, 238, 0.12);
+            animation: popIn 0.8s;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.95);
+            }
+
+            60% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .timeline-event.left {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-event.right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-event h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+
+        .timeline-event p {
+            color: #444;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .card-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            margin: 48px auto;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1.5px solid #e3eafc;
+            width: 240px;
+            min-height: 340px;
+            overflow: hidden;
+            position: relative;
+            transition: transform var(--transition), box-shadow var(--transition);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            will-change: opacity, transform;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1.05);
+            box-shadow: 0 4px 32px rgba(90, 141, 238, 0.12);
+            animation: popIn 0.8s;
+        }
+
+        .card:hover {
+            transform: scale(1.09) translateY(-6px);
+            box-shadow: 0 8px 40px rgba(90, 141, 238, 0.18);
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: grayscale(0.05) brightness(0.98);
+            transition: filter var(--transition), transform var(--transition);
+            display: block;
+        }
+
+        .card:hover img {
+            filter: grayscale(0) brightness(1.05);
+            transform: scale(1.04);
+        }
+
+        .card-content {
+            padding: 22px 18px;
+            color: #222;
+        }
+
+        .card-content h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .card-content p {
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .gallery-row {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 48px auto;
+            max-width: 1100px;
+        }
+
+        .img-container {
+            flex: 1 1 240px;
+            max-width: 240px;
+            height: 320px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            background: var(--card-bg);
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+            will-change: opacity, transform;
+        }
+
+        .img-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1.04);
+            box-shadow: 0 4px 32px rgba(90, 141, 238, 0.12);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition), filter var(--transition);
+            display: block;
+        }
+
+        .img-container:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 8px 40px rgba(90, 141, 238, 0.18);
+        }
+
+        .img-container:hover img {
+            filter: brightness(0.92);
+            transform: scale(1.08);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(246, 248, 250, 0.7) 60%, var(--secondary) 100%);
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition);
+            pointer-events: none;
+        }
+
+        .img-container:hover .overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay h2 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .overlay p {
+            font-size: 1rem;
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        #contact {
+            margin-top: 60px;
+            max-width: 80%;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px 32px;
+            text-align: left;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeUp 1.2s;
+        }
+
+        #contact h1 {
+            color: var(--primary);
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        #contactForm label {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        #contactForm input,
+        #contactForm textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1.5px solid #e3eafc;
+            background: #f6f8fa;
+            color: #222;
+            font-size: 1rem;
+            transition: border var(--transition), box-shadow var(--transition);
+        }
+
+        #contactForm input:focus,
+        #contactForm textarea:focus {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 12px var(--primary);
+            outline: none;
+        }
+
+        #contactForm button {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+        }
+
+        #contactForm button:hover {
+            background: var(--secondary);
+            color: #222;
+            box-shadow: 0 4px 24px rgba(247, 178, 103, 0.18);
+        }
+
+        #contactSuccess {
+            display: none;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 24px;
+            font-size: 1.2rem;
+            animation: fadeUp 1s;
+        }
+
+        #scrollTopBtn {
+            position: fixed;
+            right: 32px;
+            bottom: 32px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 2.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition), box-shadow var(--transition), transform var(--transition);
+            z-index: 999;
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1.08);
+            box-shadow: 0 8px 40px rgba(90, 141, 238, 0.18);
+        }
+
+        #scrollTopBtn:hover {
+            background: var(--secondary);
+            color: #222;
+            box-shadow: 0 8px 40px rgba(247, 178, 103, 0.18);
+            transform: scale(1.15);
+        }
+
+        footer {
+            background: #e3eafc;
+            color: var(--primary);
+            text-align: center;
+            padding: 25px 0 10px 0;
+            font-size: 1.1rem;
+            margin-top: 55px;
+            letter-spacing: 1px;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 900px) {
+            nav.navbar {
+                width: 98vw;
+            }
+
+            #contact {
+                max-width: 98vw;
+                padding: 24px 8px;
+            }
+
+            .gallery-row,
+            .card-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .timeline-event {
+                width: 90%;
+                left: 0 !important;
+                text-align: left;
+            }
+
+            .timeline::before {
+                left: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav.navbar {
+                width: 100vw;
+                margin: 8px auto 0 auto;
+            }
+
+            .nav-list {
+                gap: 0;
+            }
+
+            .nav-list li {
+                margin: 8px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            #contact {
+                padding: 12px 2vw;
+            }
+
+            .gallery-row,
+            .card-section {
+                gap: 18px;
+            }
+
+            .timeline-event {
+                padding: 16px 8px;
+            }
+
+            #scrollTopBtn {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-list {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: #fff;
+                flex-direction: column;
+                gap: 0;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.4s, opacity 0.4s;
+            }
+
+            .nav-list.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .main-navbar {
+            width: 100vw;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 12px rgba(90, 141, 238, 0.08);
+            border-radius: 0 0 18px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            min-height: 64px;
+            animation: fadeDown 1s;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            color: #5a8dee;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 12px 0;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: #222;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: #5a8dee;
+            border-radius: 2px;
+            transform: scaleX(0);
+            transition: transform 0.3s cubic-bezier(.4, 2, .6, 1);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: #5a8dee;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            transform: scaleX(1);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #5a8dee;
+            cursor: pointer;
+            margin-left: 16px;
+            transition: color 0.3s;
+        }
+
+        @media (max-width: 700px) {
+            .main-navbar {
+                padding: 0 12px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 70vw;
+                background: #fff;
+                flex-direction: column;
+                gap: 0;
+                justify-content: center;
+                align-items: flex-start;
+                box-shadow: -2px 0 16px rgba(90, 141, 238, 0.08);
+                transform: translateX(100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.4s, opacity 0.4s;
+                padding-left: 32px;
+                z-index: 9999;
+            }
+
+            .nav-links.open {
+                transform: translateX(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="main-navbar">
+        <div class="nav-brand">Sansh</div>
+        <button class="nav-toggle" aria-label="Open menu">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#timeline">Story</a></li>
+            <li><a href="#cards">Moments</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Memories & Moments</h1>
+            <p>
+                Welcome to our album. Dive into the story of two hearts, college days, laughter, and the silent magic of
+                falling in love. Explore our journey through words and pictures.
+            </p>
+        </div>
+    </section>
+    <!-- Timeline Section -->
+    <div class="section-title" id="timeline">Our Story Timeline</div>
+    <div class="timeline">
+        <div class="timeline-event left">
+            <h3>First Glance</h3>
+            <p>First day in college, a silent pause, a new beginning.</p>
+        </div>
+        <div class="timeline-event right">
+            <h3>Vada Pav Outing</h3>
+            <p>Street food, shy smiles, and the start of friendship.</p>
+        </div>
+        <div class="timeline-event left">
+            <h3>Sixth Semester</h3>
+            <p>Destiny brings us together again, not strangers anymore.</p>
+        </div>
+        <div class="timeline-event right">
+            <h3>Bunking Lectures</h3>
+            <p>Wandering corridors, laughter echoing, hearts connecting.</p>
+        </div>
+        <div class="timeline-event left">
+            <h3>Falling in Love</h3>
+            <p>No grand confession, just a silent, beautiful dawn.</p>
+        </div>
+    </div>
+    <!-- Card Section -->
+    <div class="section-title" id="cards">Special Moments</div>
+    <div class="card-section">
+        <div class="card">
+            <img src="./img/collegebunk.jpg" alt="College Bunk">
+            <div class="card-content">
+                <h4>College Bunk</h4>
+                <p>Our first day at college, full of hope and excitement.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/vada-pav.jpg" alt="Vada Pav Moment">
+            <div class="card-content">
+                <h4>Vada Pav Moment</h4>
+                <p>Street food, shy smiles, new beginnings.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/friendshipday.jpg" alt="Friendship Day">
+            <div class="card-content">
+                <h4>Friendship Day</h4>
+                <p>Celebrating the bond of friendship.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/Frist-birthday.jpeg" alt="First Birthday">
+            <div class="card-content">
+                <h4>First Birthday</h4>
+                <p>Wandering corridors, laughter echoes.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/fristatside.jpg" alt="First at Side Love">
+            <div class="card-content">
+                <h4>First at Side Love</h4>
+                <p>First day memories in college.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/fristmovie.jpg" alt="First Movie">
+            <div class="card-content">
+                <h4>First Movie</h4>
+                <p>Our first movie together, a night to remember.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/prepose.jpg" alt="First Proposal">
+            <div class="card-content">
+                <h4>First Proposal</h4>
+                <p>Our first proposal, a moment of love and courage.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="./img/temple.jpg" alt="temple visit">
+            <div class="card-content">
+                <h4>Temple Visit</h4>
+                <p>Our visit to the temple, a moment of peace and reflection.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Gallery Section -->
+    <div class="section-title" id="gallery">Photo Gallery</div>
+    <div class="gallery-row">
+        <div class="img-container">
+            <img src="./img/1.jpg" alt="Image 1">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/2.jpg" alt="Image 2">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/3.jpg" alt="Image 3">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/4.jpg" alt="Image 4">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/5.jpg" alt="Image 5">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/6.jpg" alt="Image 6">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/7.jpg" alt="Image 7">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/8.jpg" alt="Image 8">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/9.jpg" alt="Image 9">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/10.jpg" alt="Image 10">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/11.jpg" alt="Image 11">
+            <div class="overlay"></div>
+        </div>
+        <div class="img-container">
+            <img src="./img/12.jpg" alt="Image 12">
+            <div class="overlay"></div>
+        </div>
+    </div>
+    <div id="contact">
+        <h1>Contact Us</h1>
+        <form id="contactForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required rows="4"></textarea>
+            <button type="submit">Send</button>
+        </form>
+        <div id="contactSuccess">
+            Thank you for contacting us! We'll get back to you soon.
+        </div>
+    </div>
+    <!-- Scroll-to-Top Button -->
+    <button id="scrollTopBtn" title="Go to top">↑</button>
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Memories & Moments Album | Made with ❤️ by Sanket & Sansh
+    </footer>
+    <script>
+        // Responsive nav toggle for mobile
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuBtn = document.getElementById('menuToggle');
+            const navList = document.querySelector('.nav-list');
+            function closeMenu() {
+                navList.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            function openMenu() {
+                navList.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            menuBtn.addEventListener('click', function () {
+                if (navList.classList.contains('open')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+            // Close menu on resize or click outside
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 600) closeMenu();
+            });
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth <= 600 && navList.classList.contains('open')) {
+                    if (!navList.contains(e.target) && e.target !== menuBtn) {
+                        closeMenu();
+                    }
+                }
+            });
+            // Close menu on link click
+            navList.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', closeMenu);
+            });
+        });
+        // Scroll-to-top button
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        // Animate timeline, cards, gallery on scroll
+        function revealOnScroll() {
+            document.querySelectorAll('.timeline-event, .card, .img-container').forEach(function (el) {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 120;
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('visible');
+                } else {
+                    el.classList.remove('visible');
+                }
+            });
+        }
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+        // Contact form animation and fake submit
+        document.getElementById('contactSuccess').style.display = 'none';
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            document.getElementById('contactForm').style.opacity = 0;
+            setTimeout(() => {
+                document.getElementById('contactForm').style.display = 'none';
+                document.getElementById('contactSuccess').style.display = 'block';
+                document.getElementById('contactSuccess').style.opacity = 0;
+                setTimeout(() => {
+                    document.getElementById('contactSuccess').style.transition = "opacity 0.8s";
+                    document.getElementById('contactSuccess').style.opacity = 1;
+                }, 100);
+            }, 500);
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            navToggle.addEventListener('click', function () {
+                navLinks.classList.toggle('open');
+                document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+            });
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 700) {
+                    navLinks.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+            navLinks.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth <= 700 && navLinks.classList.contains('open')) {
+                    if (!navLinks.contains(e.target) && e.target !== navToggle) {
+                        navLinks.classList.remove('open');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
